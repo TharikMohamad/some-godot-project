@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://byoxwrnrykydf"
-path="res://.godot/imported/glass_furnace.png-0c81564492b4772ee14425dae687e78b.ctex"
+uid="uid://ctkiaqusvdmpq"
+path="res://.godot/imported/interact_prompt_1.png-dc0d389fa485de5a12b15e7e07c40dd5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/glass furnace/glass_furnace.png"
-dest_files=["res://.godot/imported/glass_furnace.png-0c81564492b4772ee14425dae687e78b.ctex"]
+source_file="res://resources/interact/interact_prompt_1.png"
+dest_files=["res://.godot/imported/interact_prompt_1.png-dc0d389fa485de5a12b15e7e07c40dd5.ctex"]
 
 [params]
 

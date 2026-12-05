@@ -9,7 +9,7 @@ var exterior_nodes: Array[Node] = []
 func _ready() -> void:
 	character.call_deferred("follow_camera", camera)
 	for child in get_children():
-		if child != interior_container and child != character and child != camera:
+		if child != interior_container and child != character and child != camera and child.name != "InteractPrompt":
 			exterior_nodes.append(child)
 
 

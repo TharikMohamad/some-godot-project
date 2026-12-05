@@ -1,8 +1,11 @@
 extends CharacterBody2D
 
 @onready var animationplayer: AnimationPlayer = $texture/AnimationPlayer
+@onready var interaction_detector: Area2D = $InteractionDetector
+@onready var interact_prompt: Node2D = get_tree().current_scene.get_node_or_null("InteractPrompt")
 
 const TILE_SIZE: int = 16
+const GRID_OFFSET := Vector2(8, 8) 
 const WALK_SPEED: float = 160.0
 const RUN_SPEED: float = 320.0
 const ROLL_SPEED: float = 480.0
@@ -16,15 +19,31 @@ var roll_queued: bool = false
 var can_roll: bool = true
 var facing_direction: Vector2 = Vector2.DOWN
 var input_queue: Array[String] = []
+var current_interactable: Node2D = null
 
 
 func _ready() -> void:
-	position = position.snapped(Vector2.ONE * TILE_SIZE)
 	target_position = position
+	if interaction_detector:
+		interaction_detector.position = facing_direction * TILE_SIZE
 	update_idle_animation()
 
 
+func align_to_tile(pos: Vector2) -> Vector2:
+	return (pos - GRID_OFFSET).snapped(Vector2.ONE * TILE_SIZE) + GRID_OFFSET
+
+
+func _process(_delta: float) -> void:
+	update_closest_interactable()
+
+
 func _physics_process(delta: float) -> void:
+	if DialogueManager.is_active:
+		if not is_moving:
+			animationplayer.speed_scale = 1.0
+			update_idle_animation()
+		return
+
 	update_input_queue()
 
 	if Input.is_action_just_pressed("roll") and can_roll:
@@ -43,6 +62,8 @@ func _physics_process(delta: float) -> void:
 	if direction != Vector2.ZERO:
 		facing_direction = direction
 		update_animation(facing_direction)
+		if interaction_detector:
+			interaction_detector.position = facing_direction * TILE_SIZE
 
 	if roll_queued:
 		roll_queued = false
@@ -54,10 +75,48 @@ func _physics_process(delta: float) -> void:
 	else:
 		animationplayer.speed_scale = 1.0
 		update_idle_animation()
-	
-	if DialogueManager.is_active:
-		update_idle_animation()
+
+
+func update_closest_interactable() -> void:
+	if not interaction_detector or not interact_prompt:
 		return
+
+	if DialogueManager.is_active:
+		current_interactable = null
+		interact_prompt.clear_target()
+		return
+
+	var areas := interaction_detector.get_overlapping_areas()
+	var closest: Node2D = null
+	var min_dist := INF
+
+	for area in areas:
+		var target_node: Node2D = null
+		if area.is_in_group("interactable"):
+			target_node = area
+		elif area.get_parent() and area.get_parent().is_in_group("interactable"):
+			target_node = area.get_parent() as Node2D
+
+		if target_node:
+			var dist := global_position.distance_squared_to(target_node.global_position)
+			if dist < min_dist:
+				min_dist = dist
+				closest = target_node
+
+	if closest != current_interactable:
+		current_interactable = closest
+		if current_interactable:
+			interact_prompt.show_on(current_interactable)
+		else:
+			interact_prompt.clear_target()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact") and current_interactable and not DialogueManager.is_active:
+		if current_interactable.has_method("interact"):
+			get_viewport().set_input_as_handled()
+			current_interactable.interact()
+
 
 func update_idle_animation() -> void:
 	$texture.flip_h = false
@@ -100,16 +159,20 @@ func try_roll(direction: Vector2) -> void:
 
 func is_path_clear(offset: Vector2) -> bool:
 	var space_state := get_world_2d().direct_space_state
-	var query := PhysicsRayQueryParameters2D.create(
-		global_position,
-		global_position + offset,
-		collision_mask,
-		[self]
-	)
-	query.collide_with_areas = false
-	query.collide_with_bodies = true
-	var result := space_state.intersect_ray(query)
-	return result.is_empty()
+	var perp := Vector2(-offset.normalized().y, offset.normalized().x) * 4.0
+
+	for side in [-perp, perp]:
+		var query := PhysicsRayQueryParameters2D.create(
+			global_position + side,
+			global_position + side + offset,
+			collision_mask,
+			[self]
+		)
+		query.collide_with_areas = false
+		query.collide_with_bodies = true
+		if not space_state.intersect_ray(query).is_empty():
+			return false
+	return true
 
 
 func update_input_queue() -> void:

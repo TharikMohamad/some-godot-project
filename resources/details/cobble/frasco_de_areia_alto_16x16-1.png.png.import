@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://i6h6b7eccvpv"
-path="res://.godot/imported/glass_furnace2.png-056bf4b841aecc38e9b770e3e5362c16.ctex"
+uid="uid://cxwi0wmkdf15c"
+path="res://.godot/imported/frasco_de_areia_alto_16x16-1.png.png-fae59090abc2fcb93404c7ad89f91a7f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/glass furnace/glass_furnace2.png"
-dest_files=["res://.godot/imported/glass_furnace2.png-056bf4b841aecc38e9b770e3e5362c16.ctex"]
+source_file="res://resources/details/cobble/frasco_de_areia_alto_16x16-1.png.png"
+dest_files=["res://.godot/imported/frasco_de_areia_alto_16x16-1.png.png-fae59090abc2fcb93404c7ad89f91a7f.ctex"]
 
 [params]
 

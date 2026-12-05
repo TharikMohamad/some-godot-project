@@ -62,10 +62,14 @@
 [ext_resource type="Texture2D" uid="uid://c0cixyu7d71og" path="res://resources/fences and stairs/fence_corner_NE.png" id="54_8ged2"]
 [ext_resource type="Texture2D" uid="uid://cgvnas2oj8dyb" path="res://resources/fences and stairs/fence_corner_SE.png" id="55_rvx32"]
 [ext_resource type="Texture2D" uid="uid://cg5y6ejxdjq8y" path="res://resources/fences and stairs/fence_corner_SW.png" id="56_uh3kn"]
-[ext_resource type="Texture2D" uid="uid://byoxwrnrykydf" path="res://resources/glass furnace/glass_furnace.png" id="62_rxc3e"]
-[ext_resource type="Texture2D" uid="uid://i6h6b7eccvpv" path="res://resources/glass furnace/glass_furnace2.png" id="63_gevdd"]
-[ext_resource type="Texture2D" uid="uid://df7qpr0soyukc" path="res://resources/glass furnace/glass_furnace3.png" id="64_0peo1"]
-[ext_resource type="Texture2D" uid="uid://befd6wr0c4sqb" path="res://resources/glass furnace/glass_furnace4.png" id="65_iw223"]
+[ext_resource type="PackedScene" uid="uid://bmssnwl8yosf" path="res://scene/interact_prompt.tscn" id="63_14va8"]
+[ext_resource type="Texture2D" uid="uid://cpbi8kswau0dx" path="res://resources/glass furnace/furnace_animation_1.png" id="63_ilaaj"]
+[ext_resource type="Texture2D" uid="uid://bf6eikxtsxowf" path="res://resources/glass furnace/furnace_animation_2.png" id="64_14va8"]
+[ext_resource type="Texture2D" uid="uid://b3vkg66csunyy" path="res://resources/glass furnace/furnace_animation_3.png" id="65_ipkpy"]
+[ext_resource type="Texture2D" uid="uid://c73vkdbmi5bqf" path="res://resources/glass furnace/furnace_animation_4.png" id="66_xgb6a"]
+[ext_resource type="Script" uid="uid://pw2lvjw41gus" path="res://script/furnace.gd" id="67_0peo1"]
+[ext_resource type="Texture2D" uid="uid://k7y1lkn3ovsq" path="res://resources/glass furnace/furnace_animation_5.png" id="67_xqs6u"]
+[ext_resource type="Texture2D" uid="uid://dbrp1qwsfpwlv" path="res://resources/glass furnace/furnace_animation_6.png" id="68_p47is"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_exac4"]
 texture = ExtResource("2_6wtm3")
@@ -939,27 +943,34 @@ size = Vector2(28, 45)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6wtm3"]
 size = Vector2(40, 51)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_ilaaj"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_b3otb"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("62_rxc3e")
+"texture": ExtResource("63_ilaaj")
 }, {
 "duration": 1.0,
-"texture": ExtResource("63_gevdd")
+"texture": ExtResource("64_14va8")
 }, {
 "duration": 1.0,
-"texture": ExtResource("64_0peo1")
+"texture": ExtResource("65_ipkpy")
 }, {
 "duration": 1.0,
-"texture": ExtResource("65_iw223")
+"texture": ExtResource("66_xgb6a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_xqs6u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_p47is")
 }],
 "loop": true,
-"name": &"furnace",
+"name": &"default",
 "speed": 5.0
 }]
 
 [node name="World" type="Node2D" unique_id=957792900]
+y_sort_enabled = true
 script = ExtResource("1_txmk2")
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1289229029]
@@ -994,16 +1005,15 @@ tile_set = SubResource("TileSet_q66br")
 format = 2
 layer_0/tile_data = PackedInt32Array(-1769454, 8, 0, -1769453, 0, 0, -1769452, 0, 0, -1769451, 0, 0, -1769450, 0, 0, -1769448, 65547, 0, -1769446, 0, 0, -1769445, 0, 0, -1769444, 0, 0, -1769443, 0, 0, -1769442, 0, 0, -1769441, 0, 0, -1769440, 9, 0, -1703904, 5, 0, -1638368, 5, 0, -1572832, 5, 0, -1507296, 5, 0, -1441760, 5, 0, -1376224, 5, 0, -1310688, 6, 0, -1310689, 0, 0, -1310690, 0, 0, -1310691, 0, 0, -1310692, 0, 0, -1310693, 0, 0, -1310694, 0, 0, -1310696, 0, 0, -1310697, 0, 0, -1310698, 7, 0, -1376234, 5, 0, -1441770, 9, 0, -1310695, 0, 0, -1769449, 11, 0, -1769447, 0, 0)
 
-[node name="InteriorContainer" type="Node2D" parent="." unique_id=573757308]
-
 [node name="StaticBody" type="StaticBody2D" parent="." unique_id=1168351758]
 collision_layer = 2
 script = ExtResource("46_6wtm3")
 
-[node name="AreaDetect" type="Area2D" parent="StaticBody" unique_id=500261219]
+[node name="AreaDetect" type="Area2D" parent="StaticBody" unique_id=500261219 groups=["interactable"]]
 position = Vector2(608, -670)
 scale = Vector2(2, 2)
-collision_layer = 0
+collision_layer = 9
+collision_mask = 9
 script = ExtResource("47_exac4")
 interior_scene = "uid://dwmc8fviqty4g"
 spawn_position = Vector2(480, 270)
@@ -1015,8 +1025,10 @@ shape = SubResource("RectangleShape2D_kbvox")
 position = Vector2(609, -739.25)
 shape = SubResource("RectangleShape2D_8xfci")
 
-[node name="AreaDetect1_1" type="Area2D" parent="StaticBody" unique_id=741383206]
+[node name="AreaDetect1_1" type="Area2D" parent="StaticBody" unique_id=741383206 groups=["interactable"]]
 position = Vector2(720, -730)
+collision_layer = 9
+collision_mask = 9
 script = ExtResource("47_exac4")
 interior_scene = "uid://dwmc8fviqty4g"
 spawn_position = Vector2(780, 130)
@@ -1026,8 +1038,10 @@ shape = SubResource("RectangleShape2D_128ln")
 
 [node name="StaticBody2" type="StaticBody2D" parent="." unique_id=1087123577]
 
-[node name="AreaDetect2" type="Area2D" parent="StaticBody2" unique_id=1143024496]
+[node name="AreaDetect2" type="Area2D" parent="StaticBody2" unique_id=1143024496 groups=["interactable"]]
 position = Vector2(96, 0)
+collision_layer = 9
+collision_mask = 9
 script = ExtResource("47_exac4")
 interior_scene = "uid://dwmc8fviqty4g"
 spawn_position = Vector2(1570, 270)
@@ -1035,18 +1049,24 @@ spawn_position = Vector2(1570, 270)
 [node name="Collision" type="CollisionShape2D" parent="StaticBody2/AreaDetect2" unique_id=260465866]
 shape = SubResource("RectangleShape2D_6wtm3")
 
+[node name="InteriorContainer" type="Node2D" parent="." unique_id=573757308]
+
 [node name="Character" parent="." unique_id=125033689 instance=ExtResource("1_pjass")]
 z_index = 3
-position = Vector2(790, 150)
+position = Vector2(96, 8)
 scale = Vector2(1.5, 1.5)
 
 [node name="Camera" type="Camera2D" parent="." unique_id=460593370]
 
+[node name="InteractPrompt" parent="." unique_id=146019748 instance=ExtResource("63_14va8")]
+z_index = 20
+scale = Vector2(1.5, 1.5)
+
 [node name="Furnace" type="AnimatedSprite2D" parent="." unique_id=2094979929]
-z_index = 3
+z_index = 2
 texture_filter = 1
-position = Vector2(980, -850)
+position = Vector2(980, -810)
 scale = Vector2(2, 2)
-sprite_frames = SubResource("SpriteFrames_ilaaj")
-animation = &"furnace"
-frame_progress = 0.8067471
+sprite_frames = SubResource("SpriteFrames_b3otb")
+frame_progress = 0.337228
+script = ExtResource("67_0peo1")

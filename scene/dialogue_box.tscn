@@ -1,34 +1,56 @@
 [gd_scene format=3 uid="uid://c2xv6wbypnhux"]
 
+[ext_resource type="Texture2D" uid="uid://d2oavc17crun2" path="res://resources/details/dialogue_box.png" id="1_ui5mc"]
+
 [node name="DialogueBox" type="CanvasLayer" unique_id=1451133744]
 
-[node name="Panel" type="Panel" parent="." unique_id=1188604319]
-anchors_preset = -1
-anchor_top = 0.656
-anchor_right = 1.0
+[node name="Panel" type="NinePatchRect" parent="." unique_id=2085619813]
+texture_filter = 1
+custom_minimum_size = Vector2(900, 300)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_top = -45.088013
-offset_bottom = -18.0
+offset_left = -532.0
+offset_top = -324.0
+offset_right = 529.0
+offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 0
+texture = ExtResource("1_ui5mc")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=2045898259]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 59.0
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=2142726287]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -100.0
+offset_right = 400.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=592665884]
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=1422740613]
+custom_minimum_size = Vector2(750, 0)
 layout_mode = 2
-
-[node name="NameLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1613357659]
-layout_mode = 2
-
-[node name="TextLabel" type="RichTextLabel" parent="Panel/MarginContainer/VBoxContainer" unique_id=251700920]
-custom_minimum_size = Vector2(1120, 170)
-layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 4
 size_flags_vertical = 0
-theme_override_font_sizes/normal_font_size = 24
+
+[node name="NameLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1404367686]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=2108553662]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="TextLabel" type="RichTextLabel" parent="Panel/MarginContainer/VBoxContainer" unique_id=2083321947]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 26

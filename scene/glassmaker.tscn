@@ -9,8 +9,9 @@ size = Vector2(40, 58)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kj3w5"]
 size = Vector2(27.333334, 33)
 
-[node name="Glassmaker" type="CharacterBody2D" unique_id=1925955619]
-collision_layer = 2
+[node name="Glassmaker" type="CharacterBody2D" unique_id=1925955619 groups=["interactable"]]
+collision_layer = 10
+collision_mask = 9
 script = ExtResource("1_rxtlj")
 npc_id = "glassmaker"
 npc_name = "Glassmaker Master"
@@ -26,7 +27,7 @@ position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_rxtlj")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=862956751]
-collision_layer = 4
+collision_layer = 12
 
 [node name="Collision" type="CollisionShape2D" parent="Area2D" unique_id=152015746]
 position = Vector2(1.4305115e-06, 16.5)
