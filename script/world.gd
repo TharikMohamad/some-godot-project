@@ -26,13 +26,14 @@ func enter_interior(interior_scene_path: String, spawn_pos: Vector2) -> void:
 
 	var interior: Node2D = load(interior_scene_path).instantiate()
 	interior_container.add_child(interior)
-
-	character.position = spawn_pos.snapped(Vector2.ONE * 32)
-	character.target_position = character.position
+	
+	character.position = spawn_pos
+	character.target_position = spawn_pos
 	character.is_moving = false
+	character.can_move = true
 
 
-func exit_interior(outside_spawn_pos: Vector2) -> void:
+func exit_interior(spawn_pos: Vector2) -> void:
 	for child in interior_container.get_children():
 		child.queue_free()
 
@@ -42,6 +43,7 @@ func exit_interior(outside_spawn_pos: Vector2) -> void:
 			add_child(node)
 			move_child(node, i)
 
-	character.position = outside_spawn_pos.snapped(Vector2.ONE * 32)
-	character.target_position = character.position
+	character.position = spawn_pos
+	character.target_position = spawn_pos
 	character.is_moving = false
+	character.can_move = true

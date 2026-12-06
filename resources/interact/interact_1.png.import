@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctkiaqusvdmpq"
-path="res://.godot/imported/interact_prompt_1.png-dc0d389fa485de5a12b15e7e07c40dd5.ctex"
+uid="uid://dmutxd2npxkqx"
+path="res://.godot/imported/interact_1.png-d540805aed77ea7f1bcc63fa3cd79d41.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/interact/interact_prompt_1.png"
-dest_files=["res://.godot/imported/interact_prompt_1.png-dc0d389fa485de5a12b15e7e07c40dd5.ctex"]
+source_file="res://resources/interact/interact_1.png"
+dest_files=["res://.godot/imported/interact_1.png-d540805aed77ea7f1bcc63fa3cd79d41.ctex"]
 
 [params]
 

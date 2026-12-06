@@ -189,17 +189,17 @@ texture = ExtResource("2_0tg4p")
 6:7/0 = 0
 6:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -8, 8, 0.8093643, 8, 0.6295061, -8)
 1:8/0 = 0
-1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, -0.08992958, -0.8093643, -0.8093643, -0.8093643, -8)
+1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -0.9892235, -8, -0.9892235, 0.2697878, 8, 0.08992958)
 2:8/0 = 0
-2:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, -0.08992958, -8, -0.08992958, -8, -8)
+2:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 1.1690817, -8, 0.9892235)
 3:8/0 = 0
-3:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, -0.08992958, -8, -0.08992958, -8, -8)
+3:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 1.1690817, -8, 0.9892235)
 4:8/0 = 0
-4:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, -0.08992958, -8, -0.08992958, -8, -8)
+4:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 1.1690817, -8, 0.9892235)
 5:8/0 = 0
-5:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, -0.08992958, -8, -0.08992958, -8, -8)
+5:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 1.1690817, -8, 0.9892235)
 6:8/0 = 0
-6:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(0.9892235, -8, 0.9892235, -0.08992958, -8, -0.08992958, -8, -8)
+6:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 0.9892225, -8, 1.3489399, 1.1690817, -8, 0.9892235)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rxc3e"]
 texture = ExtResource("13_1gmmm")
@@ -295,11 +295,17 @@ texture = ExtResource("3_hcb8y")
 0:6/0 = 0
 0:6/0/z_index = 3
 1:6/0 = 0
+1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 2:6/0 = 0
+2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 3:6/0 = 0
+3:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 4:6/0 = 0
+4:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 5:6/0 = 0
+5:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 6:6/0 = 0
+6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 7:6/0 = 0
 7:6/0/z_index = 3
 0:7/0 = 0
@@ -319,11 +325,17 @@ texture = ExtResource("3_hcb8y")
 7:7/0/z_index = 2
 0:8/0 = 0
 1:8/0 = 0
+1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 2:8/0 = 0
+2:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 3:8/0 = 0
+3:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 4:8/0 = 0
+4:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 5:8/0 = 0
+5:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 6:8/0 = 0
+6:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 7:8/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h7rll"]
@@ -750,13 +762,13 @@ texture = ExtResource("45_ckm0y")
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2d7uw"]
 texture = ExtResource("46_fnbr3")
 0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 0:1/0 = 0
-0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:1/0 = 0
-1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r4tut"]
 texture = ExtResource("28_3y45t")
@@ -765,20 +777,20 @@ texture = ExtResource("28_3y45t")
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wm6qc"]
 texture = ExtResource("48_r7iuf")
 0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 0:1/0 = 0
-0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:1/0 = 0
-1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m5pkd"]
 texture = ExtResource("49_sqpnl")
 0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 0:1/0 = 0
 0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
 1:1/0 = 0
@@ -787,13 +799,13 @@ texture = ExtResource("49_sqpnl")
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qpimc"]
 texture = ExtResource("50_gy3op")
 0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 0:1/0 = 0
-0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:1/0 = 0
-1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dtobl"]
 texture = ExtResource("29_fyx0p")
@@ -932,7 +944,7 @@ sources/11 = SubResource("TileSetAtlasSource_pvvbn")
 sources/12 = SubResource("TileSetAtlasSource_t5a1u")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kbvox"]
-size = Vector2(20.5, 26)
+size = Vector2(17, 26)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8xfci"]
 size = Vector2(194, 106.5)
@@ -1010,13 +1022,13 @@ collision_layer = 2
 script = ExtResource("46_6wtm3")
 
 [node name="AreaDetect" type="Area2D" parent="StaticBody" unique_id=500261219 groups=["interactable"]]
-position = Vector2(608, -670)
+position = Vector2(608, -700)
 scale = Vector2(2, 2)
 collision_layer = 9
 collision_mask = 9
 script = ExtResource("47_exac4")
 interior_scene = "uid://dwmc8fviqty4g"
-spawn_position = Vector2(480, 270)
+transition_scene = "uid://b6rdincxifssi"
 
 [node name="Collision" type="CollisionShape2D" parent="StaticBody/AreaDetect" unique_id=1006519329]
 shape = SubResource("RectangleShape2D_kbvox")
@@ -1031,7 +1043,7 @@ collision_layer = 9
 collision_mask = 9
 script = ExtResource("47_exac4")
 interior_scene = "uid://dwmc8fviqty4g"
-spawn_position = Vector2(780, 130)
+transition_scene = "uid://b6rdincxifssi"
 
 [node name="Collision" type="CollisionShape2D" parent="StaticBody/AreaDetect1_1" unique_id=868734518]
 shape = SubResource("RectangleShape2D_128ln")
@@ -1044,7 +1056,8 @@ collision_layer = 9
 collision_mask = 9
 script = ExtResource("47_exac4")
 interior_scene = "uid://dwmc8fviqty4g"
-spawn_position = Vector2(1570, 270)
+transition_scene = "uid://b6rdincxifssi"
+fallback_spawn_position = Vector2(480, 240)
 
 [node name="Collision" type="CollisionShape2D" parent="StaticBody2/AreaDetect2" unique_id=260465866]
 shape = SubResource("RectangleShape2D_6wtm3")
@@ -1070,3 +1083,6 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_b3otb")
 frame_progress = 0.337228
 script = ExtResource("67_0peo1")
+
+[node name="SpawnHouse" type="Marker2D" parent="." unique_id=830049477]
+position = Vector2(96, 16)

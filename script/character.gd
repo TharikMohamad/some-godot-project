@@ -5,13 +5,14 @@ extends CharacterBody2D
 @onready var interact_prompt: Node2D = get_tree().current_scene.get_node_or_null("InteractPrompt")
 
 const TILE_SIZE: int = 16
-const GRID_OFFSET := Vector2(8, 8) 
+const GRID_OFFSET := Vector2(8, 8)
 const WALK_SPEED: float = 160.0
 const RUN_SPEED: float = 320.0
 const ROLL_SPEED: float = 480.0
 const ROLL_COOLDOWN: float = 1.5
 
 var is_moving: bool = false
+var can_move: bool = true
 var target_position: Vector2 = Vector2.ZERO
 var current_speed: float = WALK_SPEED
 
@@ -38,7 +39,7 @@ func _process(_delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if DialogueManager.is_active:
+	if not can_move or DialogueManager.is_active:
 		if not is_moving:
 			animationplayer.speed_scale = 1.0
 			update_idle_animation()
@@ -61,7 +62,6 @@ func _physics_process(delta: float) -> void:
 
 	if direction != Vector2.ZERO:
 		facing_direction = direction
-		update_animation(facing_direction)
 		if interaction_detector:
 			interaction_detector.position = facing_direction * TILE_SIZE
 
@@ -72,7 +72,8 @@ func _physics_process(delta: float) -> void:
 
 	if direction != Vector2.ZERO:
 		try_move(direction)
-	else:
+
+	if not is_moving:
 		animationplayer.speed_scale = 1.0
 		update_idle_animation()
 
@@ -136,6 +137,7 @@ func try_move(direction: Vector2) -> void:
 		current_speed = RUN_SPEED if Input.is_action_pressed("run") else WALK_SPEED
 		target_position = position + target_vector
 		is_moving = true
+		update_animation(direction)
 
 
 func try_roll(direction: Vector2) -> void:
@@ -159,7 +161,8 @@ func try_roll(direction: Vector2) -> void:
 
 func is_path_clear(offset: Vector2) -> bool:
 	var space_state := get_world_2d().direct_space_state
-	var perp := Vector2(-offset.normalized().y, offset.normalized().x) * 4.0
+	var dir := offset.normalized()
+	var perp := Vector2(-dir.y, dir.x) * 2.5
 
 	for side in [-perp, perp]:
 		var query := PhysicsRayQueryParameters2D.create(
@@ -170,6 +173,7 @@ func is_path_clear(offset: Vector2) -> bool:
 		)
 		query.collide_with_areas = false
 		query.collide_with_bodies = true
+		query.hit_from_inside = true
 		if not space_state.intersect_ray(query).is_empty():
 			return false
 	return true

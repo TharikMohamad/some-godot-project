@@ -1,25 +1,13 @@
 [gd_scene format=3 uid="uid://bmssnwl8yosf"]
 
 [ext_resource type="Script" uid="uid://c2u1tq050sn1c" path="res://script/interact_prompt.gd" id="1_5jyyg"]
-[ext_resource type="Texture2D" uid="uid://ctkiaqusvdmpq" path="res://resources/interact/interact_prompt_1.png" id="2_qadqf"]
-[ext_resource type="Texture2D" uid="uid://bgx3cekubu103" path="res://resources/interact/interact_prompt_2.png" id="3_ywgol"]
-[ext_resource type="Texture2D" uid="uid://cap45diw4nl2w" path="res://resources/interact/interact_prompt_3.png" id="4_544n8"]
-[ext_resource type="Texture2D" uid="uid://bl0ll5wn8ncgr" path="res://resources/interact/interact_prompt_4.png" id="5_ebrfa"]
+[ext_resource type="Texture2D" uid="uid://dmutxd2npxkqx" path="res://resources/interact/interact_1.png" id="2_ywgol"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mqh67"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_qadqf")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_ywgol")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_544n8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_ebrfa")
+"texture": ExtResource("2_ywgol")
 }],
 "loop": true,
 "name": &"interact",
@@ -32,8 +20,8 @@ script = ExtResource("1_5jyyg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1449144645]
 texture_filter = 1
-scale = Vector2(0.8, 0.8)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_mqh67")
 animation = &"interact"
 autoplay = "interact"
-frame_progress = 0.2677899
+frame_progress = 0.9392055
